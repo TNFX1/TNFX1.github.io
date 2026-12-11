@@ -1,18 +1,22 @@
 <!doctype html>
-<html lang="tr" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PrivaApps: Linux ve Windows için çevrimdışı gizlilik uygulamaları</title>
-<meta name="description" content="PrivaVault dosya şifreler, PrivaClean fotoğraf ve belgelerdeki gizli bilgiyi siler, PrivaBlock reklam ve izleyicileri engeller. Ücretsiz, açık kaynak, hesapsız.">
+<title>PrivaApps: offline privacy apps for Linux and Windows</title>
+<meta name="description" content="PrivaVault encrypts files, PrivaClean removes hidden data from photos and documents, PrivaBlock blocks ads and trackers. Free, open source, no account.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PrivaApps: çevrimdışı gizlilik uygulamaları">
-<meta property="og:description" content="Dosya şifreleme, gizli bilgi temizleme ve reklam engelleme. Ücretsiz ve açık kaynak.">
+<meta property="og:title" content="PrivaApps: offline privacy apps">
+<meta property="og:description" content="File encryption, hidden data removal and ad blocking. Free and open source.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0e1726">
-<!-- <link rel="canonical" href="https://tnfx1.github.io/"> -->
+<link rel="canonical" href="https://tnfx1.github.io/">
+<link rel="alternate" hreflang="en" href="https://tnfx1.github.io/">
+<link rel="alternate" hreflang="tr" href="https://tnfx1.github.io/tr.html">
+<link rel="alternate" hreflang="x-default" href="https://tnfx1.github.io/">
+<script>try{var c=localStorage.getItem("lang"),l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();if(c==='tr'||(!c&&l.indexOf('tr')===0))location.replace('tr.html'+location.hash)}catch(e){}</script>
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +61,9 @@
   .dl { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
   .dl img { width: 96px; height: 96px; margin-bottom: var(--s-4); }
   .dl h3 { margin: 0; }
-  #engelle .fit > img { max-width: 300px; margin-inline: auto; }
+  h1, h2, h3 { hyphens: manual; -webkit-hyphens: manual; }
+  @media (min-width: 640px) and (max-width: 1023px) { #download { --h: 2 } }
+  #block .fit > img { max-width: 300px; margin-inline: auto; }
 </style>
 </head>
 <body>
@@ -67,18 +73,19 @@
      moments: line-carries-colour on #temizle (the one inverse section) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">İçeriğe geç</a>
+    <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><img src="img/logo.svg" alt="" width="28" height="28">PrivaApps</a>
-    <nav class="nav__links" aria-label="Ana menü">
-      <div class="nav__item"><a class="nav__link" href="#kasa">PrivaVault</a></div>
-      <div class="nav__item"><a class="nav__link" href="#temizle">PrivaClean</a></div>
-      <div class="nav__item"><a class="nav__link" href="#engelle">PrivaBlock</a></div>
-      <div class="nav__item"><a class="nav__link" href="#sorular">Sorular</a></div>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#vault">PrivaVault</a></div>
+      <div class="nav__item"><a class="nav__link" href="#clean">PrivaClean</a></div>
+      <div class="nav__item"><a class="nav__link" href="#block">PrivaBlock</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#indir">Uygulamaları indir</a>
+      <a class="nav__link" href="tr.html" hreflang="tr" lang="tr" data-set-lang="tr">Türkçe</a>
+      <a class="btn btn--primary" href="#download">Download the apps</a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü">
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
@@ -88,10 +95,10 @@
   <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
-        <h1 id="hero-h">Çevrimdışı gizlilik uygulamaları</h1>
-        <p class="hero__lead">Dosyalarını şifrele, fotoğraflardaki konumu sil, reklamları engelle. Linux ve Windows için, ücretsiz ve hesapsız.</p>
+        <h1 id="hero-h">Offline privacy apps for your computer</h1>
+        <p class="hero__lead">Encrypt your files, strip the location from photos and block ads. For Linux and Windows, free and with no account.</p>
       </div>
-      <div class="ly-collage span-6 start-4" role="img" aria-label="PrivaVault, PrivaClean ve PrivaBlock uygulamalarının gerçek ekranları">
+      <div class="ly-collage span-6 start-4" role="img" aria-label="Real screens of PrivaVault, PrivaClean and PrivaBlock">
         <div class="ly-collage__set is-on">
           <div class="ly-piece" style="left: 4%; top: 4%; width: 92%; height: 45%"><img class="shot" src="img/vault-dark-2.6.0.webp" alt=""></div>
           <div class="ly-piece" style="left: 4%; top: 51%; width: 92%; height: 45%"><img class="shot" src="img/lock-dark-2.6.0.webp" alt=""></div>
@@ -104,123 +111,123 @@
           <div class="ly-piece" style="left: 30%; top: 4%; width: 40%; height: 92%"><img class="shot" src="img/privablock-popup.webp" alt=""></div>
         </div>
       </div>
-      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="#indir">Uygulamaları indir</a></div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="#download">Download the apps</a></div>
     </div></div>
   </section>
 
-  <section class="section" id="kasa" aria-labelledby="kasa-h">
+  <section class="section" id="vault" aria-labelledby="vault-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5">
-          <p class="app-name"><img src="img/privavault.svg" alt="" width="40" height="40">Sürüm 2.6 · Linux ve Windows</p>
-          <h2 id="kasa-h">PrivaVault dosyaları şifreli kasaya kilitler</h2>
-          <p class="t-lead">Dosya ve klasörleri tek bir .pvault dosyasına koyar. Parolayı bilmeyen içini göremez, dosya adlarını bile.</p>
+          <p class="app-name"><img src="img/privavault.svg" alt="" width="40" height="40">Version 2.6 · Linux and Windows</p>
+          <h2 id="vault-h">PrivaVault locks files in an encrypted vault</h2>
+          <p class="t-lead">It puts files and folders into one .pvault file. Without the password nobody sees what is inside, not even the file names.</p>
           <ul class="facts">
-            <li>AES-256-GCM şifreleme, scrypt ile türetilen anahtar</li>
-            <li>Kasayı parola yerine kişinin anahtarıyla da paylaşabilirsin</li>
-            <li>Kurulum dosyası 4 MB, Rust ve Tauri ile yazıldı</li>
+            <li>AES-256-GCM encryption with a key derived by scrypt</li>
+            <li>Share a vault with a person’s key instead of a password</li>
+            <li>A 4 MB download, written in Rust and Tauri</li>
           </ul>
-          <a class="link" href="https://github.com/TNFX1/PrivaVault">PrivaVault kaynak kodunu gör</a>
+          <a class="link" href="https://github.com/TNFX1/PrivaVault">See the PrivaVault source</a>
         </div>
         <div class="frame frame--split span-6 start-7">
           <div class="stage stage--fade-br"><div class="at-corner to-edge" style="--ax:56px;--ay:56px">
-            <img class="shot" src="img/vault-dark-2.6.0.webp" alt="PrivaVault'ta açık bir kasa: dosya listesi ve kilitle düğmesi" width="1040" height="760" loading="lazy">
+            <img class="shot" src="img/vault-dark-2.6.0.webp" alt="An open vault in PrivaVault: the file list and the lock button" width="1040" height="760" loading="lazy">
           </div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section ground-inverse" id="temizle" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="temizle-h">
+  <section class="section ground-inverse" id="clean" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="clean-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5">
-          <p class="app-name"><img src="img/privaclean.svg" alt="" width="40" height="40">Sürüm 1.0 · Linux ve Windows</p>
-          <h2 id="temizle-h">PrivaClean fotoğraflardaki gizli bilgiyi siler</h2>
-          <p class="t-lead">Bir fotoğraf çektiğin yeri, telefonunun modelini ve saati içinde saklar. PrivaClean paylaşmadan önce bunları gösterir ve temizler.</p>
+          <p class="app-name"><img src="img/privaclean.svg" alt="" width="40" height="40">Version 1.0 · Linux and Windows</p>
+          <h2 id="clean-h">PrivaClean removes hidden data from photos</h2>
+          <p class="t-lead">A photo keeps where it was taken, your phone model and the time. PrivaClean shows that data and removes it before you share the file.</p>
           <ul class="facts">
-            <li>Fotoğraf, PDF, Word, Excel ve PowerPoint dosyaları</li>
-            <li>Dosyaya sağ tıkla, menüden temizle</li>
-            <li>Dosyalar bilgisayarından hiç çıkmaz</li>
+            <li>Photos, PDFs and Word, Excel and PowerPoint files</li>
+            <li>Right-click a file and clean it from the menu</li>
+            <li>Your files never leave your computer</li>
           </ul>
-          <a class="link" href="https://github.com/TNFX1/PrivaClean">PrivaClean kaynak kodunu gör</a>
+          <a class="link" href="https://github.com/TNFX1/PrivaClean">See the PrivaClean source</a>
         </div>
         <div class="frame frame--split span-6 start-7">
           <div class="stage stage--fade-br"><div class="at-corner to-edge" style="--ax:56px;--ay:56px">
-            <img class="shot" src="img/check-light-1.0.0.webp" alt="PrivaClean bir fotoğrafta GPS konumu ve cihaz bilgisini gösteriyor" width="1280" height="800" loading="lazy">
+            <img class="shot" src="img/check-light-1.0.0.webp" alt="PrivaClean showing the GPS location and device details of a photo" width="1280" height="800" loading="lazy">
           </div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="engelle" aria-labelledby="engelle-h">
+  <section class="section" id="block" aria-labelledby="block-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5">
-          <p class="app-name"><img src="img/privablock.svg" alt="" width="40" height="40">Sürüm 3.4 · Firefox ve Chromium</p>
-          <h2 id="engelle-h">PrivaBlock reklam ve izleyicileri engeller</h2>
-          <p class="t-lead">Bilinen filtre listeleriyle çalışır. Hangi şirketin seni izlemeye çalıştığını sayfa sayfa gösterir.</p>
+          <p class="app-name"><img src="img/privablock.svg" alt="" width="40" height="40">Version 3.4 · Firefox and Chromium</p>
+          <h2 id="block-h">PrivaBlock blocks ads and trackers</h2>
+          <p class="t-lead">It runs on well-known filter lists and shows, page by page, which companies tried to track you.</p>
           <ul class="facts">
-            <li>Firefox, Chrome, Brave, Edge ve Helium</li>
-            <li>Tek tıkla bir sitede kapatıp açabilirsin</li>
-            <li>Kendi kurallarını ve kayıt defterini kullan</li>
+            <li>Firefox, Chrome, Brave, Edge and Helium</li>
+            <li>Turn it off for one site with one click</li>
+            <li>Add your own rules and read the request log</li>
           </ul>
-          <a class="link" href="https://github.com/TNFX1/PrivaBlock">PrivaBlock kaynak kodunu gör</a>
+          <a class="link" href="https://github.com/TNFX1/PrivaBlock">See the PrivaBlock source</a>
         </div>
         <div class="frame frame--split span-6 start-7">
           <div class="stage"><div class="at-rise fit" style="--fit-max:300px;--ay:48px">
-            <img class="shot" src="img/privablock-popup.webp" alt="PrivaBlock penceresi: bu sayfada 47 istek engellendi, 5 şirket" width="580" height="758" loading="lazy">
+            <img class="shot" src="img/privablock-popup.webp" alt="The PrivaBlock popup: 47 requests blocked on this page, from 5 companies" width="580" height="758" loading="lazy">
           </div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="indir" style="--hm: 2" aria-labelledby="indir-h">
+  <section class="section" id="download" style="--hm: 2" aria-labelledby="download-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="indir-h">PrivaApps indirme bağlantıları</h2>
-        <p>Her sürüm GitHub'da yayımlanır: Windows için kurulum ya da taşınabilir dosya, Linux için .deb, .rpm, AppImage ve Arch paketi.</p>
+        <h2 id="download-h">Download PrivaApps</h2>
+        <p>Every release is published on GitHub: an installer or a portable file for Windows, and .deb, .rpm, AppImage and Arch packages for Linux.</p>
       </div>
       <div class="grid fill">
         <article class="card dl span-4">
-          <img src="img/privavault.svg" alt="PrivaVault logosu" width="96" height="96">
+          <img src="img/privavault.svg" alt="PrivaVault logo" width="96" height="96">
           <h3>PrivaVault</h3>
-          <p>Linux ve Windows 10 / 11</p>
-          <a class="link" href="https://github.com/TNFX1/PrivaVault/releases/latest">PrivaVault'u indir</a>
+          <p>Linux and Windows 10 / 11</p>
+          <a class="link" href="https://github.com/TNFX1/PrivaVault/releases/latest">Download PrivaVault</a>
         </article>
         <article class="card dl span-4">
-          <img src="img/privaclean.svg" alt="PrivaClean logosu" width="96" height="96">
+          <img src="img/privaclean.svg" alt="PrivaClean logo" width="96" height="96">
           <h3>PrivaClean</h3>
-          <p>Linux ve Windows 10 / 11</p>
-          <a class="link" href="https://github.com/TNFX1/PrivaClean/releases/latest">PrivaClean'i indir</a>
+          <p>Linux and Windows 10 / 11</p>
+          <a class="link" href="https://github.com/TNFX1/PrivaClean/releases/latest">Download PrivaClean</a>
         </article>
         <article class="card dl span-4">
-          <img src="img/privablock.svg" alt="PrivaBlock logosu" width="96" height="96">
+          <img src="img/privablock.svg" alt="PrivaBlock logo" width="96" height="96">
           <h3>PrivaBlock</h3>
-          <p>Firefox, Chrome, Brave, Edge ve Helium</p>
-          <a class="link" href="https://addons.mozilla.org/firefox/addon/privablock/">Firefox'a ekle</a>
-          <a class="link" href="https://github.com/TNFX1/PrivaBlock/releases/latest">Chromium sürümünü indir</a>
+          <p>Firefox, Chrome, Brave, Edge and Helium</p>
+          <a class="link" href="https://addons.mozilla.org/firefox/addon/privablock/">Add to Firefox</a>
+          <a class="link" href="https://chromewebstore.google.com/detail/privablock/bphhhdflmnbnjefjdhmicpcbgigiolhf">Add to Chrome</a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="sorular" aria-labelledby="sorular-h">
+  <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 section-head">
-          <h2 id="sorular-h">PrivaApps hakkında sorular</h2>
-          <p>Başka bir sorun varsa GitHub'da bir kayıt aç.</p>
-          <a class="link" href="https://github.com/TNFX1">GitHub sayfasına git</a>
+          <h2 id="faq-h">Questions about PrivaApps</h2>
+          <p>For anything else, open an issue on GitHub.</p>
+          <a class="link" href="https://github.com/TNFX1">Go to the GitHub page</a>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Ücretli mi?</h3><p>Hayır. Üç uygulama da ücretsiz ve açık kaynak; PrivaVault ile PrivaClean MIT, PrivaBlock MPL-2.0 lisanslı.</p></div>
-          <div class="faq__item"><h3>Hesap açmam gerekiyor mu?</h3><p>Hayır. Hiçbirinde hesap, bulut ya da kullanım istatistiği yok.</p></div>
-          <div class="faq__item"><h3>İnternet olmadan çalışır mı?</h3><p>PrivaVault ve PrivaClean tamamen çevrimdışı çalışır. PrivaBlock sadece seçtiğin filtre listelerini indirir.</p></div>
-          <div class="faq__item"><h3>Parolamı unutursam kasayı açabilir misin?</h3><p>Hayır, kimse açamaz: parola hiçbir yere gönderilmez. Kasayı bir anahtar dosyasıyla da kilitleyebilirsin; onu ayrı bir yerde sakla.</p></div>
-          <div class="faq__item"><h3>Mac ya da telefon sürümü var mı?</h3><p>Şimdilik yok. PrivaBlock Android'de Firefox ile çalışır.</p></div>
+          <div class="faq__item"><h3>Do the apps cost anything?</h3><p>No. All three are free and open source: PrivaVault and PrivaClean under MIT, PrivaBlock under MPL-2.0.</p></div>
+          <div class="faq__item"><h3>Do I need an account?</h3><p>No. None of them has an account, a cloud or usage statistics.</p></div>
+          <div class="faq__item"><h3>Do they work offline?</h3><p>PrivaVault and PrivaClean work fully offline. PrivaBlock only downloads the filter lists you turn on.</p></div>
+          <div class="faq__item"><h3>Can you open my vault if I forget the password?</h3><p>No, nobody can: the password is never sent anywhere. You can also lock a vault with a key file; keep it somewhere else.</p></div>
+          <div class="faq__item"><h3>Is there a Mac or phone version?</h3><p>Not yet. PrivaBlock works in Firefox on Android.</p></div>
         </div>
       </div>
     </div>
@@ -231,34 +238,35 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">PrivaApps uygulamaları ücretsiz</h2>
-        <p>Kurulum birkaç dakika sürer, kayıt istemez.</p>
+        <h2 id="close-h">Get all three PrivaApps for free</h2>
+        <p>Setup takes a few minutes and asks for no sign-up.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#indir">Uygulamaları indir<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="#download">Download the apps<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><img src="img/logo.svg" alt="" width="28" height="28">PrivaApps</a>
-          <p class="footer__lede">Bilgisayarın için çevrimdışı gizlilik uygulamaları.</p>
+          <p class="footer__lede">Offline privacy apps for your computer.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Uygulamalar</h3><ul><li><a href="#kasa">PrivaVault</a></li><li><a href="#temizle">PrivaClean</a></li><li><a href="#engelle">PrivaBlock</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>İndir</h3><ul><li><a href="#indir">Bağlantılar</a></li><li><a href="https://addons.mozilla.org/firefox/addon/privablock/">Firefox eklentisi</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Kaynak</h3><ul><li><a href="https://github.com/TNFX1/PrivaVault">PrivaVault</a></li><li><a href="https://github.com/TNFX1/PrivaClean">PrivaClean</a></li><li><a href="https://github.com/TNFX1/PrivaBlock">PrivaBlock</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Yardım</h3><ul><li><a href="#sorular">Sorular</a></li><li><a href="https://github.com/TNFX1">GitHub</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Apps</h3><ul><li><a href="#vault">PrivaVault</a></li><li><a href="#clean">PrivaClean</a></li><li><a href="#block">PrivaBlock</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Download</h3><ul><li><a href="#download">All downloads</a></li><li><a href="https://addons.mozilla.org/firefox/addon/privablock/">Firefox add-on</a></li><li><a href="https://chromewebstore.google.com/detail/privablock/bphhhdflmnbnjefjdhmicpcbgigiolhf">Chrome extension</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Source</h3><ul><li><a href="https://github.com/TNFX1/PrivaVault">PrivaVault</a></li><li><a href="https://github.com/TNFX1/PrivaClean">PrivaClean</a></li><li><a href="https://github.com/TNFX1/PrivaBlock">PrivaBlock</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li><li><a href="https://github.com/TNFX1">GitHub</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 PrivaApps</span>
-        <div class="socials"></div>
+        <a class="link" href="tr.html" hreflang="tr" lang="tr" data-set-lang="tr">Türkçe</a>
       </div>
     </div>
   </div>
 </footer>
 
-<nav class="actionbar" aria-label="Hızlı işlemler">
-  <a class="btn btn--primary" href="#indir">Uygulamaları indir</a>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#download">Download the apps</a>
 </nav>
 
+<script>document.querySelectorAll("[data-set-lang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("lang",a.dataset.setLang)}catch(e){}})})</script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
