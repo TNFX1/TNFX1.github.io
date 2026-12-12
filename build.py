@@ -116,8 +116,8 @@ T = {
 }
 
 X = {
- "en": dict(ver_word="Version", dl_win="Download for Windows", pick="Linux: pick your distribution", more_files="Other files", f_appimage="AppImage, any distribution", f_portable="Portable, no install (.exe)", f_setup="Installer (.exe)", f_cr_store="Add to Chrome", f_ff_store="Add to Firefox", dl_note="Files come straight from the GitHub releases. Older versions and checksums:"),
- "tr": dict(ver_word="Sürüm", dl_win="Windows için indir", pick="Linux için dağıtımını seç", more_files="Diğer dosyalar", f_appimage="AppImage, her dağıtımda", f_portable="Taşınabilir, kurulumsuz (.exe)", f_setup="Kurulum (.exe)", f_cr_store="Chrome'a ekle", f_ff_store="Firefox'a ekle", dl_note="Dosyalar doğrudan GitHub sürümlerinden gelir. Eski sürümler ve sağlama toplamları:"),
+ "en": dict(ver_word="Version", dl_win="Download for Windows", pick="Pick your distribution", more_files="Other files", f_appimage="AppImage, any distribution", f_portable="Portable, no install (.exe)", f_setup="Installer (.exe)", f_cr_store="Add to Chrome", f_ff_store="Add to Firefox", dl_note="Files come straight from the GitHub releases. Older versions and checksums:"),
+ "tr": dict(ver_word="Sürüm", dl_win="Windows için indir", pick="Dağıtımını seç", more_files="Diğer dosyalar", f_appimage="AppImage, her dağıtımda", f_portable="Taşınabilir, kurulumsuz (.exe)", f_setup="Kurulum (.exe)", f_cr_store="Chrome'a ekle", f_ff_store="Firefox'a ekle", dl_note="Dosyalar doğrudan GitHub sürümlerinden gelir. Eski sürümler ve sağlama toplamları:"),
 }
 for k in T: T[k].update(X[k])
 
@@ -173,9 +173,9 @@ def dlrow(c, repo):
         return f'<li><a class="file" href="{x["browser_download_url"]}" download>{ARROW}<span>{e(label)}</span><small>{mb(x)}</small></a></li>' if x else ""
     return f'''<div class="dl" id="get-{repo[5:].lower()}" style="--n:{0 if repo == "PrivaVault" else 1}">
   <div class="dl__app"><img src="img/{repo.lower()}.svg" alt="" width="48" height="48"><div><h3>{repo}</h3><p>{e(c["ver_word"])} {ver}</p></div></div>
-  <p class="dl__btns"><a class="btn" href="{a["setup"]["browser_download_url"]}" download>{ARROW}{e(c["dl_win"])}<small>{mb(a["setup"])}</small></a></p>
-  <div><p class="dl__pick">{e(c["pick"])}</p><p class="dl__btns">{lin("deb", "Ubuntu, Debian")}{lin("rpm", "Fedora, openSUSE")}{lin("arch", "Arch, CachyOS")}</p></div>
-  <details class="dl__more"><summary>{e(c["more_files"])}</summary><ul>{f("appimage", c["f_appimage"])}{f("portable", c["f_portable"])}{f("deb", "Ubuntu, Debian (.deb)")}</ul></details>
+  <p class="dl__btns" data-os="win"><a class="btn" href="{a["setup"]["browser_download_url"]}" download>{ARROW}{e(c["dl_win"])}<small>{mb(a["setup"])}</small></a></p>
+  <div data-os="linux"><p class="dl__pick">{e(c["pick"])}</p><p class="dl__btns">{lin("deb", "Ubuntu, Debian")}{lin("rpm", "Fedora, openSUSE")}{lin("arch", "Arch, CachyOS")}</p></div>
+  <details class="dl__more"><summary>{e(c["more_files"])}</summary><ul>{f("appimage", c["f_appimage"])}{f("portable", c["f_portable"])}{f("setup", c["f_setup"])}{f("deb", "Ubuntu, Debian (.deb)")}</ul></details>
 </div>'''
 
 def downloads(c):

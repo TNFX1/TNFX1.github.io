@@ -1,4 +1,5 @@
 // Show the visitor's own OS downloads first.
+document.documentElement.classList.add(/Linux|X11/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? "os-linux" : "os-win");
 
 // Remember a language picked by hand.
 document.querySelectorAll("[data-set-lang]").forEach(a => a.addEventListener("click", () => {
