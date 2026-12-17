@@ -55,25 +55,26 @@ T = {
   leaflet="Pick an app",
   vault_v="Version 2.6 for Linux and Windows", vault_h="PrivaVault locks files in an encrypted vault",
   vault_p="Put files and folders into one .pvault file. Without the password nobody can see what is inside, not even the file names.",
-  vault_f=["AES-256-GCM encryption with a key derived by scrypt", "Share a vault with a person’s key instead of a password", "A 4 MB download, written in Rust and Tauri"],
+  vault_f=["Forget the password and nobody can open the vault, not even us", "Share a vault with a person’s key instead of a password", "Strong encryption (AES-256-GCM) that never goes online"],
   vault_a1="An open vault in PrivaVault: the file list and the lock button", vault_a2="PrivaVault asking for the password of a locked vault",
   clean_v="Version 1.1 for Linux and Windows", clean_h="PrivaClean removes hidden data from photos and videos",
   clean_p="A photo or a phone video remembers where it was taken, which phone took it and when. PrivaClean shows you that data and wipes it before you share the file.",
   clean_f=["Photos (iPhone HEIC too), MP4 and MOV videos, PDFs, Word, Excel and PowerPoint files", "Right-click a file and clean it from the menu", "Your files never leave your computer"],
-  clean_btn="Remove the hidden data", clean_undo="Show it again",
+  clean_before="Before", clean_after="After",
   clean_a1="PrivaClean showing the GPS location and device details of a photo", clean_a2="PrivaClean after cleaning: the hidden data is gone",
   block_v="Version 3.4 for Firefox and Chromium", block_h="PrivaBlock blocks ads and trackers",
   block_p="It runs on well-known filter lists and shows you, page by page, which companies tried to follow you.",
-  block_f=["Firefox, Chrome, Brave, Edge and Helium", "Turn it off for one site with one click", "Add your own rules and read the request log"],
-  block_a="The PrivaBlock popup on a sample page: 46 requests blocked, from 5 companies",
-  src="Source code", promise_h="What the apps never ask for",
+  block_f=["Firefox, Chrome, Brave, Edge and Helium", "Turn it off for one site with one click", "Add your own blocking rules if you like"],
+  block_a="The PrivaBlock popup on a sample page: 46 requests blocked, 6 companies named",
+  src="Source code", promise_h="The PrivaApps promise",
   promise=["No account.", "No cloud.", "No tracking.", "Free.", "Open source."],
-  faq_h="Questions about PrivaApps", faq_p="Anything else?", faq_a="Open an issue on GitHub",
+  faq_h="Questions about PrivaApps", faq_p="Anything else?", faq_a="Write to us on GitHub",
   faq=[("Do the apps cost anything?", "No. All three are free and open source: PrivaVault and PrivaClean under MIT, PrivaBlock under MPL-2.0."),
        ("Do I need an account?", "No. None of them has an account, a cloud or usage statistics."),
        ("Do they work offline?", "PrivaVault and PrivaClean work fully offline. PrivaBlock only downloads the filter lists you turn on."),
        ("Can you open my vault if I forget the password?", "No, nobody can: the password is never sent anywhere. You can also lock a vault with a key file; keep it somewhere else."),
-       ("Is there a Mac or phone version?", "Not yet. PrivaBlock works in Firefox on Android.")],
+       ("Is it safe? Why does Windows warn me?", "The apps are open source and the files come straight from GitHub. Windows shows a “Windows protected your PC” warning for every new program that is not signed with a paid certificate. Click “More info”, then “Run anyway”."),
+       ("Is there a Mac or phone version?", "Not yet. PrivaVault and PrivaClean run on Windows and Linux computers. PrivaBlock also works in Firefox on Android.")],
   close_h="Install on your computer", close_p="Setup takes a few minutes and asks for no sign-up.",
   tagline="Your data stays with you.",
   f_apps="Apps", f_dl="Download", f_src="Source", f_help="Help", f_all="All releases", f_ff="Firefox add-on", f_cr="Chrome extension",
@@ -90,25 +91,26 @@ T = {
   leaflet="Bir uygulama seç",
   vault_v="Sürüm 2.6, Linux ve Windows", vault_h="PrivaVault dosyaları şifreli kasaya kilitler",
   vault_p="Dosya ve klasörleri tek bir .pvault dosyasına koy. Parolayı bilmeyen içini göremez, dosya adlarını bile.",
-  vault_f=["AES-256-GCM şifreleme, scrypt ile türetilen anahtar", "Kasayı parola yerine kişinin anahtarıyla paylaş", "Kurulum dosyası 4 MB, Rust ve Tauri ile yazıldı"],
+  vault_f=["Parolanı unutursan kasayı kimse açamaz, biz de", "Kasayı parola yerine kişinin anahtarıyla paylaş", "Güçlü şifreleme (AES-256-GCM), internete hiç bağlanmaz"],
   vault_a1="PrivaVault'ta açık bir kasa: dosya listesi ve kilitle düğmesi", vault_a2="PrivaVault kilitli bir kasanın parolasını istiyor",
   clean_v="Sürüm 1.1, Linux ve Windows", clean_h="PrivaClean fotoğraf ve videolardaki gizli bilgiyi siler",
   clean_p="Bir fotoğraf ya da telefon videosu çekildiği yeri, hangi telefonla ve ne zaman çekildiğini saklar. PrivaClean bunları sana gösterir ve paylaşmadan önce siler.",
   clean_f=["Fotoğraflar (iPhone HEIC dahil), MP4 ve MOV videolar, PDF, Word, Excel ve PowerPoint dosyaları", "Dosyaya sağ tıkla, menüden temizle", "Dosyaların bilgisayarından hiç çıkmaz"],
-  clean_btn="Gizli bilgiyi sil", clean_undo="Tekrar göster",
+  clean_before="Önce", clean_after="Sonra",
   clean_a1="PrivaClean bir fotoğrafın GPS konumunu ve cihaz bilgisini gösteriyor", clean_a2="Temizlikten sonra PrivaClean: gizli bilgi silinmiş",
   block_v="Sürüm 3.4, Firefox ve Chromium", block_h="PrivaBlock reklam ve izleyicileri engeller",
   block_p="Bilinen filtre listeleriyle çalışır ve hangi şirketin seni izlemeye çalıştığını sayfa sayfa gösterir.",
-  block_f=["Firefox, Chrome, Brave, Edge ve Helium", "Tek tıkla bir sitede kapatıp açabilirsin", "Kendi kurallarını ekle, istek kaydını oku"],
-  block_a="Örnek bir sayfada PrivaBlock penceresi: 5 şirketten 46 istek engellendi",
-  src="Kaynak kodu", promise_h="Uygulamaların asla istemediği şeyler",
+  block_f=["Firefox, Chrome, Brave, Edge ve Helium", "Tek tıkla bir sitede kapatıp açabilirsin", "İstersen kendi engelleme kurallarını ekle"],
+  block_a="Örnek bir sayfada PrivaBlock penceresi: 46 istek engellendi, 6 şirket listelendi",
+  src="Kaynak kodu", promise_h="PrivaApps’in sözü",
   promise=["Hesap yok.", "Bulut yok.", "Takip yok.", "Ücretsiz.", "Açık kaynak."],
-  faq_h="PrivaApps hakkında sorular", faq_p="Başka bir sorun mu var?", faq_a="GitHub'da bir konu (issue) aç",
+  faq_h="PrivaApps hakkında sorular", faq_p="Başka bir sorun mu var?", faq_a="GitHub’da bize yaz",
   faq=[("Ücretli mi?", "Hayır. Üçü de ücretsiz ve açık kaynak: PrivaVault ile PrivaClean MIT, PrivaBlock MPL-2.0 lisanslı."),
        ("Hesap açmam gerekiyor mu?", "Hayır. Hiçbirinde hesap, bulut ya da kullanım istatistiği yok."),
        ("İnternet olmadan çalışır mı?", "PrivaVault ve PrivaClean tamamen çevrimdışı çalışır. PrivaBlock sadece açtığın filtre listelerini indirir."),
        ("Parolamı unutursam kasayı açabilir misin?", "Hayır, kimse açamaz: parola hiçbir yere gönderilmez. Kasayı bir anahtar dosyasıyla da kilitleyebilirsin; onu ayrı bir yerde sakla."),
-       ("Mac ya da telefon sürümü var mı?", "Şimdilik yok. PrivaBlock Android'de Firefox ile çalışır.")],
+       ("Güvenli mi? Windows neden uyarı veriyor?", "Uygulamalar açık kaynak ve dosyalar doğrudan GitHub’dan gelir. Windows, ücretli bir sertifikayla imzalanmamış her yeni programda “Bilgisayarınız korundu” uyarısı gösterir. “Ek bilgi”ye, sonra “Yine de çalıştır”a bas."),
+       ("Mac ya da telefon sürümü var mı?", "Şimdilik yok. PrivaVault ve PrivaClean Windows ve Linux bilgisayarlarda çalışır. PrivaBlock Android’de Firefox ile de çalışır.")],
   close_h="Bilgisayarına kur", close_p="Kurulum birkaç dakika sürer, kayıt istemez.",
   tagline="Verilerin sende kalır.",
   f_apps="Uygulamalar", f_dl="İndir", f_src="Kaynak", f_help="Yardım", f_all="Tüm sürümler", f_ff="Firefox eklentisi", f_cr="Chrome eklentisi",
@@ -116,8 +118,8 @@ T = {
 }
 
 X = {
- "en": dict(ver_word="Version", dl_win="Download for Windows", pick="Pick your distribution", more_files="Other files", f_appimage="AppImage, any distribution", f_portable="Portable, no install (.exe)", f_setup="Installer (.exe)", f_cr_store="Add to Chrome", f_ff_store="Add to Firefox", dl_note="Files come straight from the GitHub releases. Older versions and checksums:"),
- "tr": dict(ver_word="Sürüm", dl_win="Windows için indir", pick="Dağıtımını seç", more_files="Diğer dosyalar", f_appimage="AppImage, her dağıtımda", f_portable="Taşınabilir, kurulumsuz (.exe)", f_setup="Kurulum (.exe)", f_cr_store="Chrome'a ekle", f_ff_store="Firefox'a ekle", dl_note="Dosyalar doğrudan GitHub sürümlerinden gelir. Eski sürümler ve sağlama toplamları:"),
+ "en": dict(ver_word="Version", dl_win="Download for Windows", pick="Pick your distribution", pick_browser="Pick your browser", more_files="Other files", f_appimage="AppImage, any distribution", f_portable="Portable, no install (.exe)", f_setup="Installer (.exe)", f_cr_store="Add to Chrome", f_ff_store="Add to Firefox", dl_note="Files come straight from the GitHub releases. Older versions and checksums:", rel_and="and", how="How to install", how_steps=["Open the downloaded .exe file.", "If Windows says “Windows protected your PC”, click “More info”, then “Run anyway”. The file is not signed because signing certificates cost money; the code is open.", "When setup is done, open the app from the Start menu."], on_phone="This app runs on Windows and Linux computers. Send yourself the link below and download it there.", on_ios="On iPhone there is no add-on for Safari. Add it on your computer, or in Firefox on Android.", on_mac="There is no Mac version yet. You can install it on a Windows or Linux computer.", share="Send the link to my computer", shared="Link copied", phone_note="On your phone? The apps run on Windows and Linux computers. Send yourself the link:"),
+ "tr": dict(ver_word="Sürüm", dl_win="Windows için indir", pick="Dağıtımını seç", pick_browser="Tarayıcını seç", more_files="Diğer dosyalar", f_appimage="AppImage, her dağıtımda", f_portable="Taşınabilir, kurulumsuz (.exe)", f_setup="Kurulum (.exe)", f_cr_store="Chrome'a ekle", f_ff_store="Firefox'a ekle", dl_note="Dosyalar doğrudan GitHub sürümlerinden gelir. Eski sürümler ve sağlama toplamları:", rel_and="ve", how="Kurulum nasıl yapılır?", how_steps=["İndirilen .exe dosyasını aç.", "Windows “Bilgisayarınız korundu” derse “Ek bilgi”ye, sonra “Yine de çalıştır”a bas. Dosya imzalı değil, çünkü imza sertifikası ücretli; kodun tamamı açık.", "Kurulum bitince uygulamayı Başlat menüsünden aç."], on_phone="Bu uygulama Windows ve Linux bilgisayarlarda çalışır. Bağlantıyı kendine gönder, bilgisayardan indir.", on_ios="iPhone’da Safari için eklenti yok. Bilgisayarında ya da Android’de Firefox ile kurabilirsin.", on_mac="Mac sürümü henüz yok. Windows ya da Linux bir bilgisayara kurabilirsin.", share="Bağlantıyı bilgisayarıma gönder", shared="Bağlantı kopyalandı", phone_note="Telefondan mı bakıyorsun? Uygulamalar Windows ve Linux bilgisayarlarda çalışır. Bağlantıyı kendine gönder:"),
 }
 for k in T: T[k].update(X[k])
 
@@ -173,9 +175,11 @@ def dlrow(c, repo):
         return f'<li><a class="file" href="{x["browser_download_url"]}" download>{ARROW}<span>{e(label)}</span><small>{mb(x)}</small></a></li>' if x else ""
     return f'''<div class="dl" id="get-{repo[5:].lower()}" style="--n:{0 if repo == "PrivaVault" else 1}">
   <div class="dl__app"><img src="img/{repo.lower()}.svg" alt="" width="48" height="48"><div><h3>{repo}</h3><p>{e(c["ver_word"])} {ver}</p></div></div>
-  <p class="dl__btns" data-os="win"><a class="btn" href="{a["setup"]["browser_download_url"]}" download>{ARROW}{e(c["dl_win"])}<small>{mb(a["setup"])}</small></a></p>
+  <div data-os="win"><p class="dl__btns"><a class="btn" href="{a["setup"]["browser_download_url"]}" download>{ARROW}{e(c["dl_win"])}<small>{mb(a["setup"])}</small></a></p>
+  <details class="dl__more dl__how"><summary>{e(c["how"])}</summary><ol>{"".join(f"<li>{e(s)}</li>" for s in c["how_steps"])}</ol></details></div>
+  <p class="dl__say" data-os="mobile">{e(c["on_phone"])}</p><p class="dl__say" data-os="mac">{e(c["on_mac"])}</p>
   <div data-os="linux"><p class="dl__pick">{e(c["pick"])}</p><p class="dl__btns">{lin("deb", "Ubuntu, Debian")}{lin("rpm", "Fedora, openSUSE")}{lin("arch", "Arch, CachyOS")}</p></div>
-  <details class="dl__more"><summary>{e(c["more_files"])}</summary><ul>{f("appimage", c["f_appimage"])}{f("portable", c["f_portable"])}{f("setup", c["f_setup"])}{f("deb", "Ubuntu, Debian (.deb)")}</ul></details>
+  <details class="dl__more"><summary>{e(c["more_files"])}</summary><ul>{f("appimage", c["f_appimage"])}{f("portable", c["f_portable"])}{f("setup", c["f_setup"])}{f("deb", "Ubuntu, Debian (.deb)")}{f("rpm", "Fedora, openSUSE (.rpm)")}{f("arch", "Arch, CachyOS (.pkg.tar.zst)")}</ul></details>
 </div>'''
 
 def downloads(c):
@@ -184,10 +188,11 @@ def downloads(c):
 {dlrow(c, "PrivaClean")}
 <div class="dl" id="get-block" style="--n:2">
   <div class="dl__app"><img src="img/privablock.svg" alt="" width="48" height="48"><div><h3>PrivaBlock</h3><p>{e(c["ver_word"])} 3.4</p></div></div>
-  <p class="dl__btns" data-browser><a class="btn" data-for="chrome" href="{CWS}">{PLUS}{e(c["f_cr_store"])}<small>Chrome, Brave, Edge</small></a><a class="btn btn--ghost" data-for="firefox" href="{AMO}">{PLUS}{e(c["f_ff_store"])}<small>Firefox</small></a></p>
+  <div><p class="dl__pick">{e(c["pick_browser"])}</p><p class="dl__btns" data-browser><a class="btn" data-for="chrome" href="{CWS}">{PLUS}{e(c["f_cr_store"])}<small>Chrome, Brave, Edge</small></a><a class="btn btn--ghost" data-for="firefox" href="{AMO}">{PLUS}{e(c["f_ff_store"])}<small>Firefox</small></a></p></div>
+  <p class="dl__say" data-os="ios">{e(c["on_ios"])}</p>
 </div>
 </div>
-<p class="dls__note">{e(c["dl_note"])} <a class="link" href="{GH}PrivaVault/releases">{e(c["f_all"])}</a></p>'''
+<p class="dls__note">{e(c["dl_note"])} <a class="link" href="{GH}PrivaVault/releases">PrivaVault</a> {e(c["rel_and"])} <a class="link" href="{GH}PrivaClean/releases">PrivaClean</a></p>'''
 
 def localize(html_, lang):
     """Use img/<lang>/<file> where a translated screenshot exists."""
@@ -213,7 +218,7 @@ def page(c):
 <link rel="alternate" hreflang="en" href="{SITE}">
 <link rel="alternate" hreflang="tr" href="{SITE}tr.html">
 <link rel="alternate" hreflang="x-default" href="{SITE}">
-<script>try{{var c=localStorage.getItem("lang"),l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();{redirect}}}catch(e){{}}document.documentElement.classList.add("js")</script>
+<script>try{{var c=localStorage.getItem("lang"),l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();{redirect}}}catch(e){{}}var u=navigator.userAgent,d=document.documentElement,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u);d.classList.add("js",ios?"os-mobile":and?"os-mobile":/Macintosh/.test(u)?"os-mac":/Linux|X11|CrOS/.test(u)?"os-linux":"os-win");if(ios)d.classList.add("os-ios");if(and)d.classList.add("os-android")</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(c["title"])}">
 <meta property="og:description" content="{e(c["desc"])}">
@@ -258,16 +263,17 @@ def page(c):
 <section class="app app--clean field field--navy" id="clean" aria-labelledby="clean-h">
   <div class="app__art">
     <div class="cleaner" data-cleaner>
-      <figure class="sheet cleaner__after"><img src="img/cleaned-dark-1.0.0.webp" alt="{e(c["clean_a2"])}" width="1280" height="800" loading="lazy"></figure>
-      <figure class="sheet cleaner__before"><img src="img/check-dark-1.0.0.webp" alt="{e(c["clean_a1"])}" width="1280" height="800" loading="lazy"></figure>
+      <figure class="sheet cleaner__after"><img src="img/clean-after.webp" alt="{e(c["clean_a2"])}" width="384" height="540" loading="lazy"></figure>
+      <figure class="sheet cleaner__before"><img src="img/clean-before.webp" alt="{e(c["clean_a1"])}" width="384" height="540" loading="lazy"></figure>
     </div>
+    <p class="toggle" role="group"><button type="button" class="toggle__b" data-clean="false" aria-pressed="true">{e(c["clean_before"])}</button><button type="button" class="toggle__b" data-clean="true" aria-pressed="false">{e(c["clean_after"])}</button></p>
   </div>
   <div class="app__text">
     <p class="ver"><img src="img/privaclean.svg" alt="" width="36" height="36">{e(c["clean_v"])}</p>
     <h2 id="clean-h">{e(c["clean_h"])}</h2>
     <p class="lead">{e(c["clean_p"])}</p>
     {facts(c["clean_f"])}
-    <p class="actions"><a class="btn" href="#get-clean">{ARROW}{e(c["dl"])}</a><button class="btn btn--ghost cleaner__btn" type="button" aria-pressed="false" data-on="{e(c["clean_undo"])}" data-off="{e(c["clean_btn"])}">{e(c["clean_btn"])}</button><a class="link" href="{GH}PrivaClean">{e(c["src"])}</a></p>
+    <p class="actions"><a class="btn" href="#get-clean">{ARROW}{e(c["dl"])}</a><a class="link" href="{GH}PrivaClean">{e(c["src"])}</a></p>
   </div>
 </section>
 
@@ -280,7 +286,7 @@ def page(c):
     <p class="actions" data-browser><a class="btn" data-for="chrome" href="{CWS}">{PLUS}{e(c["cr"])}</a><a class="btn btn--ghost" data-for="firefox" href="{AMO}">{PLUS}{e(c["ff"])}</a><a class="link" href="{GH}PrivaBlock">{e(c["src"])}</a></p>
   </div>
   <div class="app__art">
-    <figure class="sheet sheet--tall"><img src="img/privablock-popup.webp" alt="{e(c["block_a"])}" width="580" height="758" loading="lazy"></figure>
+    <figure class="sheet sheet--tall"><img src="img/privablock-popup.webp" alt="{e(c["block_a"])}" width="580" height="1070" loading="lazy"></figure>
   </div>
 </section>
 
@@ -300,6 +306,7 @@ def page(c):
 <section class="close field field--navy" aria-labelledby="close-h">
   <h2 id="close-h">{e(c["close_h"])}</h2>
   <p class="lead">{e(c["close_p"])}</p>
+  <div class="phone" data-os="mobile"><p>{e(c["phone_note"])}</p><p><button class="btn" type="button" data-share data-done="{e(c["shared"])}">{e(c["share"])}</button></p><p class="phone__url">tnfx1.github.io</p></div>
   {downloads(c)}
 </section>
 </main>
