@@ -1,3 +1,10 @@
+// Runs first, so a later error can never leave the sections hidden.
+// Sections play their entrance once as they arrive (CSS holds the motion; without JS everything just shows).
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+}), { threshold: 0.2 });
+document.querySelectorAll(".app, .promise, .close").forEach(el => io.observe(el));
+
 // The visitor's OS (os-win / os-linux / os-mac / os-mobile) is set by the inline script in <head>.
 
 // Remember a language picked by hand.
@@ -41,11 +48,6 @@ document.querySelectorAll("[data-share]").forEach(b => b.addEventListener("click
   } catch (e) {}
 }));
 
-// Sections play their entrance once as they arrive (CSS holds the motion; without JS everything just shows).
-const io = new IntersectionObserver(es => es.forEach(en => {
-  if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-}), { threshold: 0.2 });
-document.querySelectorAll(".app, .promise, .close").forEach(el => io.observe(el));
 
 // The hedgehog turns a little toward the pointer.
 const hog = document.querySelector(".hog");

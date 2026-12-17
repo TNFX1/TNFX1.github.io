@@ -128,6 +128,10 @@ PLUS = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10
 
 def e(s): return html.escape(s, quote=True)
 
+# Cache-busting: the pages ask for site.css/site.js by content hash, so a browser never pairs new HTML with an old cached script.
+import hashlib
+ASSET_V = hashlib.sha1((ROOT / "site.css").read_bytes() + (ROOT / "site.js").read_bytes()).hexdigest()[:8]
+
 def leaflet(c, hid):
     return f'''<div class="leaflet" role="group" aria-labelledby="{hid}">
   <h2 class="sr" id="{hid}">{e(c["leaflet"])}</h2>
@@ -228,7 +232,7 @@ def page(c):
 <meta name="theme-color" content="#2f5bea">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v={ASSET_V}">
 </head>
 <body>
 <a class="skip" href="#main">{e(c["skip"])}</a>
@@ -318,7 +322,7 @@ def page(c):
   <div><h3>{e(c["f_help"])}</h3><ul><li><a href="#faq">{e(c["faqnav"])}</a></li><li>{switch}</li></ul></div>
   <p class="foot__legal">&copy; 2026 PrivaApps</p>
 </footer>
-<script src="site.js" defer></script>
+<script src="site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 '''
