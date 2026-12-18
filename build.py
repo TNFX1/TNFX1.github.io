@@ -421,6 +421,7 @@ def page(c, sub=None):
     name = f"Priva{sub.capitalize()}" if sub else ""
     title = f"{name}: {c[sub + '_job']} | PrivaApps" if sub else c["title"]
     desc = c[sub + "_p"] if sub else c["desc"]
+    og = f"img/{'tr/' if c['lang'] == 'tr' else ''}share-{name.lower()}.jpg" if sub else "share.jpg"  # versioned below, so chat apps fetch a new card
     redirect = ("if(c==='tr'||(!c&&l.indexOf('tr')===0))location.replace('tr.html'+location.hash)" if c["lang"] == "en"
                 else "if(c==='en')location.replace('./'+location.hash);else history.replaceState(null,'',location.pathname.replace(/tr\\.html$/,'')+location.search+location.hash)")
     switch = f'<a class="lang" href="{c["other"]}" hreflang="{c["olang"]}" lang="{c["olang"]}" data-set-lang="{c["olang"]}">{c["oname"]}</a>'
@@ -442,7 +443,7 @@ def page(c, sub=None):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}{f"img/{'tr/' if c['lang'] == 'tr' else ''}share-{name.lower()}.jpg" if sub else "share.jpg"}">
+<meta property="og:image" content="{SITE}{og}?v={hashlib.sha1((ROOT / og).read_bytes()).hexdigest()[:8]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f5bea">
 <link rel="icon" href="{R}favicon.svg" type="image/svg+xml">
