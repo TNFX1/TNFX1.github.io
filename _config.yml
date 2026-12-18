@@ -1,0 +1,2 @@
+# GitHub Pages builds this repo with Jekyll; keep the working files in the repo but off the site.
+exclude: [CLAUDE.md, PRODUCT.md, build.py, shots, .impeccable, .taste-skill, names.json]

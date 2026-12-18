@@ -38,7 +38,7 @@ Three small apps that each do one privacy job and run on the user's own computer
 
 ## Evidence on Hand
 
-- Real screenshots: `img/vault-dark-2.6.0.webp`, `img/lock-dark-2.6.0.webp`, `img/check-light-1.0.0.webp`, `img/cleaned-dark-1.0.0.webp`, `img/privablock-popup.webp` (rendered from the real extension code; its numbers are sample data).
+- Real screenshots, captured headless from the apps' own UIs with sample data: `img/vault-wide.webp`, `img/vault-phone.webp`, `img/vault-locked.webp`, `img/clean-wide-before/after.webp`, `img/clean-before/after.webp` (phone crops), `img/privablock-popup.webp`; `img/block-before/after.webp` is a made-up sample news page with and without ads. Turkish copies in `img/tr/`.
 - No testimonials, user counts, ratings, press or reviews exist: never invent them.
 
 ## Product Principles

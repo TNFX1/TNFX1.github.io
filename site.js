@@ -21,22 +21,24 @@ if (/firefox|fxios|android/i.test(navigator.userAgent)) {
 }
 
 // The nav turns solid once the hero has scrolled away.
-const nav = document.querySelector(".nav"), hero = document.querySelector(".hero");
+const nav = document.querySelector(".nav"), hero = document.querySelector(".hero, .app--page");
 new IntersectionObserver(([en]) => nav.classList.toggle("is-solid", !en.isIntersecting), { rootMargin: "-72px 0px 0px 0px" }).observe(hero);
 
-// PrivaClean demo: wipe the "before" panel away, once by itself, then with the Before / After buttons.
-const cleaner = document.querySelector("[data-cleaner]"), toggles = document.querySelectorAll("[data-clean]");
-const setClean = on => {
-  cleaner.classList.toggle("is-clean", on);
-  toggles.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.clean === String(on))));
-};
-toggles.forEach(b => b.addEventListener("click", () => { clearTimeout(auto); watch.disconnect(); setClean(b.dataset.clean === "true"); }));
-let auto;
-const watch = new IntersectionObserver(([en]) => {
-  clearTimeout(auto);
-  if (en.isIntersecting) auto = setTimeout(() => { setClean(true); watch.disconnect(); }, 1600);
-}, { threshold: 0.6 });
-watch.observe(cleaner);
+// Before / after demos: wipe the "before" screen away, once by itself, then with their Before / After buttons.
+document.querySelectorAll("[data-cleaner]").forEach(cleaner => {
+  const toggles = cleaner.parentElement.querySelectorAll("[data-clean]");
+  const setClean = on => {
+    cleaner.classList.toggle("is-clean", on);
+    toggles.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.clean === String(on))));
+  };
+  let auto;
+  const watch = new IntersectionObserver(([en]) => {
+    clearTimeout(auto);
+    if (en.isIntersecting) auto = setTimeout(() => { setClean(true); watch.disconnect(); }, 1600);
+  }, { threshold: 0.6 });
+  watch.observe(cleaner);
+  toggles.forEach(b => b.addEventListener("click", () => { clearTimeout(auto); watch.disconnect(); setClean(b.dataset.clean === "true"); }));
+});
 
 // Phones: send the page's link to yourself (share sheet, else copy it).
 document.querySelectorAll("[data-share]").forEach(b => b.addEventListener("click", async () => {
@@ -45,6 +47,7 @@ document.querySelectorAll("[data-share]").forEach(b => b.addEventListener("click
     if (navigator.share) return await navigator.share({ title: document.title, url });
     await navigator.clipboard.writeText(url);
     b.textContent = b.dataset.done;
+    b.parentElement.querySelector("[data-share-status]").textContent = b.dataset.done; // read out by screen readers
   } catch (e) {}
 }));
 
