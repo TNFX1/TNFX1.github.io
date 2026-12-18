@@ -422,7 +422,7 @@ def page(c, sub=None):
     title = f"{name}: {c[sub + '_job']} | PrivaApps" if sub else c["title"]
     desc = c[sub + "_p"] if sub else c["desc"]
     redirect = ("if(c==='tr'||(!c&&l.indexOf('tr')===0))location.replace('tr.html'+location.hash)" if c["lang"] == "en"
-                else "if(c==='en')location.replace('./'+location.hash)")
+                else "if(c==='en')location.replace('./'+location.hash);else history.replaceState(null,'',location.pathname.replace(/tr\\.html$/,'')+location.search+location.hash)")
     switch = f'<a class="lang" href="{c["other"]}" hreflang="{c["olang"]}" lang="{c["olang"]}" data-set-lang="{c["olang"]}">{c["oname"]}</a>'
     faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c["faq"])
     promise = "".join(f'<li style="--i:{i}">{e(p)}</li>' for i, p in enumerate(c["promise"]))
@@ -437,7 +437,7 @@ def page(c, sub=None):
 <link rel="alternate" hreflang="en" href="{base}">
 <link rel="alternate" hreflang="tr" href="{base}tr.html">
 <link rel="alternate" hreflang="x-default" href="{base}">
-<script>try{{var c=localStorage.getItem("lang"),l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();{redirect}}}catch(e){{}}var u=navigator.userAgent,d=document.documentElement,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u);d.classList.add("js",ios?"os-mobile":and?"os-mobile":/Macintosh/.test(u)?"os-mac":/Linux|X11|CrOS/.test(u)?"os-linux":"os-win");if(ios)d.classList.add("os-ios");if(and)d.classList.add("os-android");try{{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"){{history.scrollRestoration="manual";if(location.hash){{history.replaceState(null,"",location.pathname+location.search);var t=function(){{scrollTo(0,0)}};addEventListener("DOMContentLoaded",t);addEventListener("load",t)}}}}}}catch(e){{}}</script>
+<script>try{{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"){{history.scrollRestoration="manual";if(location.hash){{history.replaceState(null,"",location.pathname+location.search);var t=function(){{scrollTo(0,0)}};addEventListener("DOMContentLoaded",t);addEventListener("load",t)}}}}}}catch(e){{}}try{{var c=localStorage.getItem("lang"),l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();{redirect}}}catch(e){{}}var u=navigator.userAgent,d=document.documentElement,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u);d.classList.add("js",ios?"os-mobile":and?"os-mobile":/Macintosh/.test(u)?"os-mac":/Linux|X11|CrOS/.test(u)?"os-linux":"os-win");if(ios)d.classList.add("os-ios");if(and)d.classList.add("os-android")</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
