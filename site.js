@@ -67,3 +67,13 @@ if (hog && matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preferenc
     if (!raf) raf = requestAnimationFrame(step);
   }, { passive: true });
 }
+
+// Turkish pages: links show the language-free address (what gets copied or shared); a plain click still goes straight to the Turkish page.
+if (document.documentElement.lang === "tr") document.querySelectorAll('a[href$="tr.html"], a[href*="tr.html#"]').forEach(a => {
+  const real = a.getAttribute("href");
+  a.setAttribute("href", real.replace(/tr\.html(?=#|$)/, "") || "./");
+  a.addEventListener("click", ev => {
+    if (ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault(); location.href = real;
+  });
+});
