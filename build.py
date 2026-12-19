@@ -221,7 +221,7 @@ def release(repo):
         "appimage": pick(lambda n: n.endswith(".AppImage")), "arch": pick(lambda n: n.endswith(".pkg.tar.zst"))}
 
 REL = {r: release(r) for r in ("PrivaVault", "PrivaClean")}
-BLOCK_VER = "3.4.6"  # PrivaBlock store version (no GitHub release assets to read); bump with each release
+BLOCK_VER = "3.4.8"  # PrivaBlock store version (no GitHub release assets to read); bump with each release
 assert all(REL[r][1]["setup"] and REL[r][1]["deb"] and REL[r][1]["rpm"] and REL[r][1]["arch"] for r in REL), REL
 
 def mb(x): return f"{x['size'] / 1e6:.0f} MB" if x["size"] > 2e7 else f"{x['size'] / 1e6:.1f} MB"
