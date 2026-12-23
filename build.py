@@ -51,7 +51,50 @@ def mark(app):
 # A navy contour (the logo's own navy) behind it, so the blue quills never melt into the blue field.
 _g = re.search(r"<g transform.*</g>", (ROOT / "img/logo.svg").read_text()).group(0)
 _edge = '<g fill="#172238" stroke="#172238" stroke-width="16" stroke-linejoin="round">%s</g>' % re.sub(r' fill="#[0-9a-fA-F]+"', "", _g)
-EMBLEM = '<svg class="hog" viewBox="48 48 416 416" aria-hidden="true" focusable="false">%s%s</svg>' % (_edge, _g)
+def fly(g):
+    """Each quill facet gets its own start (offset, turn, delay); CSS flies them together into the hedgehog on load.
+    The contour and the coloured copy draw the same facets in the same order, so the same seed keeps each pair together."""
+    rnd = random.Random(4)
+    def one(m):
+        p = [float(v) for v in re.split(r"[ ,]+", m[1])]
+        a = math.atan2(sum(p[1::2]) / 3 - 236, sum(p[::2]) / 3 - 256) + rnd.uniform(-.5, .5)
+        d = rnd.uniform(140, 420)
+        return '<polygon style="--x:%dpx;--y:%dpx;--r:%ddeg;--d:%.2fs" points="%s"' % (math.cos(a) * d * 1.3, math.sin(a) * d, rnd.uniform(-200, 200), rnd.uniform(0, .5), m[1])
+    return re.sub(r'<polygon points="([^"]+)"', one, g)
+EMBLEM = '<svg class="hog" viewBox="48 48 416 416" aria-hidden="true" focusable="false">%s%s</svg>' % (fly(_edge), fly(_g))
+
+# ---------------------------------------------------------------- moving parts laid over the home screenshots
+# Drawn in the screenshot's own pixels, so they scale with it. Positions were measured on the .webp files:
+# after recapturing a home screenshot, measure again. CSS and site.js play them; the shot alone is the resting state.
+CIPHER = ["x7Kq9fZ2mR", "Hs3vNc6pYd", "Qe8uWk2nBz7h", "r5Tj9oVy3sGf", "Lm1cAx8wEb", "u4RgPz6tQn2a", "Vb7eKy1mXs", "j9DwFh3cLo5T", "Zt2iGn8rUa4v"]
+def fx(kind, w, h, body): return f'<svg class="fx fx--{kind}" viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">{body}</svg>'
+def fx_vault(lang):
+    def rows(y0, step, end, xs, size):
+        return "".join(f'<g class="fx__r" style="--i:{i}"><rect x="{x - 4}" y="{y0 + i * step - 21:.0f}" width="{end - x}" height="42" fill="#162034"/><text x="{x}" y="{y0 + i * step + size * .35:.0f}" font-size="{size}">{CIPHER[i]}</text></g>' for i, x in enumerate(xs))
+    y = 460 if lang == "tr" else 376
+    return fx("wide", 1400, 1043, rows(y, 61.5, 700, (451, 479, 507, 507, 451, 479, 479, 450, 450), 21)) \
+         + fx("phone", 780, 1137, rows(581, 60.7, 570, (131, 163, 194, 194, 131, 161, 161, 129, 129), 24))
+def fx_block(): return fx("count", 580, 1520, '<rect x="20" y="126" width="200" height="106" fill="#2e5cea"/><text x="25" y="224" font-size="129">0</text>')
+def fx_clean(lang, gone):
+    def rows(x, right, size, data):
+        out = ""
+        for i, (y1, x1, y2, x2) in enumerate(data):
+            bw = size * (len(gone) * .56 + 1.3)
+            out += (f'<g class="fx__s" style="--i:{i}"><rect class="fx__dim" x="{x - 3}" y="{y1 - size}" width="{max(x1, x2) - x + 8}" height="{y2 - y1 + 2 * size}" fill="#162034"/>'
+                    f'<rect class="fx__line" x="{x}" y="{y1}" width="{x1 - x}" height="2.5"/><rect class="fx__line" x="{x}" y="{y2}" width="{x2 - x}" height="2"/>'
+                    f'<g class="fx__gone"><rect x="{right - bw:.0f}" y="{(y1 + y2) / 2 - size * .85:.0f}" width="{bw:.0f}" height="{size * 1.7:.0f}" rx="{size * .85:.0f}"/><text x="{right - bw / 2:.0f}" y="{(y1 + y2) / 2 + size * .35:.0f}" font-size="{size}" text-anchor="middle">{e(gone)}</text></g></g>')
+        return out
+    tr = lang == "tr"
+    a = (993, 1041, 1011, 1008, 1152, 936, 1141, 1004, 1089, 1044) if tr else (1016, 1040, 1003, 1008, 1107, 936, 1106, 1004, 1129, 1044)
+    b = (228, 295, 253, 249, 451, 148, 436, 244, 362, 300, 376, 134) if tr else (260, 295, 243, 249, 388, 148, 387, 244, 419, 300, 224, 134)
+    ya, yb = (202, 234, 289, 318, 435, 465, 522, 551, 668, 697), (283, 328, 406, 446, 610, 652, 732, 771, 936, 976, 1140, 1180)
+    pack = lambda y, x: [(y[i], x[i], y[i + 1], x[i + 1]) for i in range(0, len(y), 2)]
+    # The struck list stays put to the end. Only the file row and the button, which sit in the same place on the "after" shot, change to it (CSS clips the rest away);
+    # the phone crop has neither, so it gets the app's own closing line in its empty space.
+    done = "Yeniden kontrol edildi: hiçbir şey kalmadı" if tr else "Checked again: nothing left"
+    note = f'<g class="fx__done"><rect x="58" y="1400" width="682" height="84" rx="12" fill="#12382c"/><path d="M90 1442l10 10 18-20" fill="none" stroke="#58d39a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="1451" font-size="26" fill="#58d39a">{e(done)}</text></g>'
+    return (fx("wide", 1400, 1043, rows(889, 1340, 18, pack(ya, a))) + fx("phone", 798, 1666, rows(84, 718, 24, pack(yb, b)) + note)
+            + '<img class="fx fx--wide fx--after" src="img/clean-wide-after.webp" alt="" width="1400" height="1043" loading="lazy">')
 
 # ---------------------------------------------------------------- copy
 T = {
@@ -140,6 +183,8 @@ P = {
   vault_demo="Unlocked, you see your files. Locked, nobody does.", block_demo="The same page, without and with PrivaBlock.", clean_demo="The same photo, before and after cleaning.",
   vault_d1="An open vault: the files inside are visible", vault_d2="The same vault locked: it asks for the password",
   block_d1="A news page with three ads and a cookie banner", block_d2="The same page with PrivaBlock: no ads, no banner",
+  vault_alts=["PrivaVault’s Lock files screen with two folders and a file added", "The password typed twice in PrivaVault, rated strong", "PrivaVault says the vault was created and shows where the .pvault file is"],
+  clean_alt1="PrivaClean waiting for files, with the kinds of hidden data it looks for",
   vault_steps=["Pick files or folders.", "Choose a password, or a person’s key.", "You get one .pvault file. Only the password opens it."],
   block_steps=["Add it to your browser.", "Browse as usual: ads and trackers stop before they load.", "Open its window to see what was blocked and the page’s A–F grade."],
   clean_steps=["Drop in photos, videos or documents.", "See what they hide: where, which device, when.", "Clean them. A clean copy is saved next to the original."],
@@ -160,6 +205,8 @@ P = {
   vault_demo="Açıkken dosyalarını görürsün. Kilitliyken kimse göremez.", block_demo="Aynı sayfa, PrivaBlock yokken ve varken.", clean_demo="Aynı fotoğraf, temizlikten önce ve sonra.",
   vault_d1="Açık bir kasa: içindeki dosyalar görünüyor", vault_d2="Aynı kasa kilitli: parola istiyor",
   block_d1="Üç reklam ve çerez uyarısı olan bir haber sayfası", block_d2="Aynı sayfa PrivaBlock ile: reklam yok, uyarı yok",
+  vault_alts=["PrivaVault’un Dosyaları kilitle ekranı: iki klasör ve bir dosya eklenmiş", "PrivaVault’ta iki kez yazılmış, güçlü bulunan parola", "PrivaVault kasanın oluştuğunu ve .pvault dosyasının yerini gösteriyor"],
+  clean_alt1="Dosya bekleyen PrivaClean ve aradığı gizli bilgi türleri",
   vault_steps=["Dosya ya da klasör seç.", "Bir parola ya da bir kişinin anahtarını seç.", "Tek bir .pvault dosyası çıkar. Onu yalnızca parola açar."],
   block_steps=["Tarayıcına ekle.", "Her zamanki gibi gez: reklam ve izleyiciler yüklenmeden durur.", "Penceresini aç, neyin engellendiğini ve sayfanın A–F notunu gör."],
   clean_steps=["Fotoğraf, video ya da belgeleri bırak.", "Neyi sakladıklarını gör: nerede, hangi cihazla, ne zaman.", "Temizle. Temiz kopya orijinalin yanına kaydedilir."],
@@ -300,14 +347,14 @@ def home_main(c, faq, promise):
     <p class="actions"><a class="btn" href="#get-vault">{ARROW}{e(c["dl"])}</a><a class="link" href="privavault/{c["path"]}">{e(c["more"])}</a></p>
   </div>
   <div class="app__art">
-    <figure class="sheet"><picture><source media="(max-width: 640px)" srcset="img/vault-phone.webp" width="780" height="1137"><img src="img/vault-wide.webp" alt="{e(c["vault_a1"])}" width="1400" height="1043" loading="lazy"></picture></figure>
+    <figure class="sheet" data-fx="vault"><picture><source media="(max-width: 640px)" srcset="img/vault-phone.webp" width="780" height="1137"><img src="img/vault-wide.webp" alt="{e(c["vault_a1"])}" width="1400" height="1043" loading="lazy"></picture>{fx_vault(c["lang"])}</figure>
   </div>
 </section>
 
 <section class="app app--block field" id="block" aria-labelledby="block-h">
   {mark("privablock")}
   <div class="app__art">
-    <figure class="sheet sheet--tall"><img src="img/privablock-popup.webp" alt="{e(c["block_a"])}" width="580" height="1520" loading="lazy"></figure>
+    <figure class="sheet sheet--tall" data-fx="block"><img src="img/privablock-popup.webp" alt="{e(c["block_a"])}" width="580" height="1520" loading="lazy">{fx_block()}</figure>
   </div>
   <div class="app__text">
     <p class="ver"><img src="img/privablock.svg" alt="" width="36" height="36">{e(c["block_v"])}</p>
@@ -328,13 +375,13 @@ def home_main(c, faq, promise):
     <p class="actions"><a class="btn" href="#get-clean">{ARROW}{e(c["dl"])}</a><a class="link" href="privaclean/{c["path"]}">{e(c["more"])}</a></p>
   </div>
   <div class="app__art">
-    <figure class="sheet"><picture><source media="(max-width: 640px)" srcset="img/clean-before.webp" width="798" height="1666"><img src="img/clean-wide-before.webp" alt="{e(c["clean_a1"])}" width="1400" height="1043" loading="lazy"></picture></figure>
+    <figure class="sheet" data-fx="clean"><picture><source media="(max-width: 640px)" srcset="img/clean-before.webp" width="798" height="1666"><img src="img/clean-wide-before.webp" alt="{e(c["clean_a1"])}" width="1400" height="1043" loading="lazy"></picture>{fx_clean(c["lang"], "Silindi" if c["lang"] == "tr" else "Removed")}</figure>
   </div>
 </section>
 
 <section class="promise field field--blue" aria-labelledby="promise-h">
   <h2 id="promise-h" class="sr">{e(c["promise_h"])}</h2>
-  <ul>{promise}</ul>
+  <ul data-fx="promise">{promise}</ul>
 </section>
 
 <section class="faq" id="faq" aria-labelledby="faq-h">
@@ -370,14 +417,28 @@ def demo(c, k):
     </div>
     <p class="toggle" role="group" aria-label="{e(c[k + "_demo"])}"><button type="button" class="toggle__b" data-clean="false" aria-pressed="true">{e(lb)}</button><button type="button" class="toggle__b" data-clean="true" aria-pressed="false">{e(la)}</button></p>'''
 
+STEPS = {  # one screen per step: wide shot, phone shot with its size
+    "vault": [(f"step-vault-{i}.webp", f"step-vault-{i}-phone.webp", 800, 1000) for i in (1, 2, 3)],
+    "block": [("block-before.webp", "", 0, 0), ("block-after.webp", "", 0, 0), ("block-after.webp", "privablock-popup.webp", 580, 1520)],
+    "clean": [("step-clean-1.webp", "step-clean-1-phone.webp", 800, 1000), ("clean-wide-before.webp", "clean-before.webp", 798, 1666), ("clean-wide-after.webp", "clean-after.webp", 798, 1666)],
+}
+
+def steps(c, k):
+    """Text and screen side by side per step. Wide windows pin the section and let the scroll swap the screens (site.css, site.js)."""
+    out = []
+    alts = {"vault": c["vault_alts"], "block": [c["block_d1"], c["block_d2"], c["block_a"]], "clean": [c["clean_alt1"], c["clean_a1"], c["clean_a2"]]}[k]
+    for i, (text, alt, (wide, phone, w, h)) in enumerate(zip(c[k + "_steps"], alts, STEPS[k])):
+        src = f'<source media="(max-width: 640px)" srcset="/img/{phone}" width="{w}" height="{h}">' if phone else ""
+        pop = '<img class="step__pop" src="/img/privablock-popup.webp" alt="" width="580" height="1520" loading="lazy">' if k == "block" and i == 2 else ""
+        out.append(f'<li style="--i:{i}"><p>{e(text)}</p><figure class="sheet"><picture>{src}<img src="/img/{wide}" alt="{e(alt)}" width="1400" height="1043" loading="lazy"></picture>{pop}</figure></li>')
+    return "".join(out)
+
 def sub_main(c, k):
     n = f"Priva{k.capitalize()}"
     act = (f'<p class="actions" data-browser><a class="btn" data-for="chrome" href="{CWS}">{PLUS}{e(c["cr"])}</a><a class="btn btn--ghost" data-for="firefox" href="{AMO}">{PLUS}{e(c["ff"])}</a><a class="link" href="{GH}{n}">{e(c["src"])}</a></p>' if k == "block"
            else f'<p class="actions"><a class="btn" href="#get-{k}">{ARROW}{e(c["dl"])}</a><a class="link" href="{GH}{n}">{e(c["src"])}</a></p>')
-    steps = "".join(f"<li>{e(x)}</li>" for x in c[k + "_steps"])
     card = blockcard(c) if k == "block" else dlrow(c, n)
     qa = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c[k + "_qa"])
-    popup = f'<figure class="sheet sheet--tall"><img src="/img/privablock-popup.webp" alt="{e(c["block_a"])}" width="580" height="1520" loading="lazy"></figure>' if k == "block" else ""
     return f'''<section class="app app--{k} app--page field" id="top" aria-labelledby="{k}-h">
   {mark(n.lower())}
   <div class="app__text">
@@ -392,9 +453,9 @@ def sub_main(c, k):
   </div>
 </section>
 
-<section class="steps{" steps--art" if k == "block" else ""}" aria-labelledby="steps-h">
-  <div class="steps__in"><div><h2 id="steps-h">{e(c["steps_h"])}</h2>
-  <ol>{steps}</ol></div>{popup}</div>
+<section class="steps steps--{k}" aria-labelledby="steps-h">
+  <div class="steps__in"><h2 id="steps-h">{e(c["steps_h"])}</h2>
+  <ol>{steps(c, k)}</ol></div>
 </section>
 
 <section class="faq" aria-labelledby="qa-h">

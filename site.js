@@ -3,7 +3,7 @@
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
 }), { threshold: 0.2 });
-document.querySelectorAll(".app, .promise, .close").forEach(el => io.observe(el));
+document.querySelectorAll(".app, .close").forEach(el => io.observe(el));
 
 // The visitor's OS (os-win / os-linux / os-mac / os-mobile) is set by the inline script in <head>.
 
@@ -20,9 +20,9 @@ if (/firefox|fxios|android/i.test(navigator.userAgent)) {
   });
 }
 
-// The nav turns solid once the hero has scrolled away.
-const nav = document.querySelector(".nav"), hero = document.querySelector(".hero, .app--page");
-new IntersectionObserver(([en]) => nav.classList.toggle("is-solid", !en.isIntersecting), { rootMargin: "-72px 0px 0px 0px" }).observe(hero);
+// The nav turns solid as soon as the page moves, before any text can slide under its own.
+const nav = document.querySelector(".nav"), solid = () => nav.classList.toggle("is-solid", scrollY > 8);
+addEventListener("scroll", solid, { passive: true }); solid();
 
 // Before / after demos: wipe the "before" screen away, once by itself, then with their Before / After buttons.
 document.querySelectorAll("[data-cleaner]").forEach(cleaner => {
@@ -39,6 +39,34 @@ document.querySelectorAll("[data-cleaner]").forEach(cleaner => {
   watch.observe(cleaner);
   toggles.forEach(b => b.addEventListener("click", () => { clearTimeout(auto); watch.disconnect(); setClean(b.dataset.clean === "true"); }));
 });
+
+// Scrolling moves the home screenshots, the promise strips and the app pages' steps forward (and back). Each goes from 0 to 1 while its anchor point
+// climbs from low on the screen to the middle; a short ease smooths the steps of a mouse wheel.
+if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const shots = [...document.querySelectorAll("[data-fx], .steps")].map(fig => {
+    fig.classList.add("is-playing");
+    const num = fig.querySelector(".fx--count text");
+    return { fig, num, at: num ? .12 : .5, p: -1 }; // the counter sits at the top of its tall shot
+  });
+  let raf = 0, last = 0;
+  const step = t => {
+    const k = 1 - Math.exp(-Math.max(0, Math.min(50, t - last)) / 90); last = t; // a frame can be stamped before the scroll that woke it
+    let moving = false;
+    for (const s of shots) {
+      const r = s.fig.getBoundingClientRect(), y = (r.top + r.height * s.at) / innerHeight;
+      const pin = r.height - innerHeight; // the steps are pinned: their progress is how far the pinned stretch has gone
+      const from = .86, to = s.num ? .4 : s.fig.dataset.fx === "promise" ? .54 : Math.min(.7, Math.max(.42, (84 + r.height / 2) / innerHeight)); // a tall shot is done before its top slides under the nav
+      const goal = Math.max(0, Math.min(1, s.fig.matches(".steps") ? -r.top / pin : (from - y) / (from - to)));
+      if (goal === s.p) continue;
+      s.p = s.p < 0 || Math.abs(goal - s.p) < .002 ? goal : s.p + (goal - s.p) * k;
+      if (s.num) s.num.textContent = Math.round(46 * s.p); else s.fig.style.setProperty("--p", s.p.toFixed(4));
+      if (s.p !== goal) moving = true;
+    }
+    raf = moving ? requestAnimationFrame(step) : 0;
+  };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  addEventListener("scroll", wake, { passive: true }); addEventListener("resize", wake); wake();
+}
 
 // Phones: send the page's link to yourself (share sheet, else copy it).
 document.querySelectorAll("[data-share]").forEach(b => b.addEventListener("click", async () => {
